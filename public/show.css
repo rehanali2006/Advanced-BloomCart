@@ -1,0 +1,45 @@
+/* Page background */
+body {
+  background-color: #f8f9fa;
+}
+
+/* Card styling */
+.flower-card {
+  max-width: 1000px;
+  margin: auto;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* Image */
+.flower-img {
+  height: 500px;
+  object-fit: cover;
+}
+
+/* Price */
+.price {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #198754;
+}
+.border{
+  border:2px solid black;
+}
+
+/* Type badge */
+.type-badge {
+  font-size: 0.9rem;
+  padding: 6px 10px;
+}
+
+/* Buttons hover */
+.btn-outline-primary:hover,
+.btn-outline-danger:hover {
+  transform: scale(1.05);
+  transition: 0.2s ease-in-out;
+}
+.review{
+  margin-left:auto;
+  width:100%;
+}

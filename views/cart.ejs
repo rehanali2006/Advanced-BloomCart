@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - FlowerShop</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #ffb6c1;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/home" style="color:black; font-weight:600;">🌸 FlowerShop</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" style="color:black" href="/home">Home</a>
+        <a class="nav-link" style="color:black" href="/home/newListing">New Listing</a>
+      </div>
+      <div class="navbar-nav align-items-center">
+        <a class="nav-link position-relative me-2" style="color:black" href="/cart">
+          🛒 Cart
+          <% if(cartCount > 0) { %>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              <%= cartCount %>
+            </span>
+          <% } %>
+        </a>
+        <% if(!currUser) { %>
+          <a class="nav-link" style="color:black" href="/login">Login</a>
+          <a class="nav-link" style="color:black" href="/signup">Signup</a>
+        <% } else { %>
+          <span class="nav-link" style="color:black; font-weight:500;">Welcome, <%= currUser.username %></span>
+          <a class="nav-link" style="color:black" href="/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h2 class="mb-4">🛒 Your Cart</h2>
+
+  <%if(success && success.length){%>
+    <div class="alert alert-success alert-dismissible fade show">
+      <%= success %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <%}%>
+  <%if(error && error.length){%>
+    <div class="alert alert-danger alert-dismissible fade show">
+      <%= error %>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <%}%>
+
+  <% if(!cartItems.length) { %>
+    <div class="text-center py-5">
+      <h4 class="text-muted">Your cart is empty</h4>
+      <a href="/home" class="btn btn-primary mt-3" style="background-color:#ffb6c1; border:none; color:black; font-weight:600;">Browse Flowers</a>
+    </div>
+  <% } else { %>
+    <div class="table-responsive">
+      <table class="table align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Flower</th>
+            <th>Name</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% for(let item of cartItems) { %>
+          <tr>
+            <td><img src="<%= item.flower.image.url %>" alt="<%= item.flower.name %>" width="70" height="70" style="object-fit:cover; border-radius:8px;"></td>
+            <td><strong><%= item.flower.name %></strong><br><small class="text-muted"><%= item.flower.type %></small></td>
+            <td>₹<%= item.flower.price %></td>
+            <td>
+              <div class="d-flex align-items-center gap-2">
+                <form action="/cart/remove/<%= item.flower._id %>" method="POST">
+                  <button type="submit" class="btn btn-sm btn-outline-secondary">−</button>
+                </form>
+                <span class="fw-bold"><%= item.quantity %></span>
+                <form action="/cart/add/<%= item.flower._id %>" method="POST">
+                  <button type="submit" class="btn btn-sm btn-outline-secondary">+</button>
+                </form>
+              </div>
+            </td>
+            <td>₹<%= item.subtotal %></td>
+            <td>
+              <form action="/cart/delete/<%= item.flower._id %>" method="POST">
+                <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+              </form>
+            </td>
+          </tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="d-flex justify-content-end mt-3">
+      <div class="card p-4" style="min-width:280px;">
+        <h5>Order Summary</h5>
+        <hr>
+        <div class="d-flex justify-content-between mb-2">
+          <span>Total Items:</span>
+          <strong><%= cartCount %></strong>
+        </div>
+        <div class="d-flex justify-content-between mb-3">
+          <span>Total Amount:</span>
+          <strong>₹<%= total %></strong>
+        </div>
+        <a href="/orders/checkout" class="btn w-100 fw-bold" style="background-color:#ffb6c1; border:none; color:black;">
+          Proceed to Checkout
+        </a>
+      </div>
+    </div>
+  <% } %>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

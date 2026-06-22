@@ -1,0 +1,12 @@
+.form-wrapper {
+  margin-top: 300px;             
+  display: flex;
+  justify-content: center;
+}
+
+.form-card {
+  width: 400px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.15);
+  border-radius: 10px;
+}

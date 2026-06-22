@@ -1,0 +1,75 @@
+/* page background */
+body {
+  background-color: #f5f7fa;
+  min-height: 100vh;
+}
+
+/* form container */
+form {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 30px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+/* spacing between inputs */
+.input-group,
+.mb-3 {
+  margin-bottom: 20px;
+}
+
+/* input fields */
+.form-control,
+.form-select {
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+/* focus effect */
+.form-control:focus,
+.form-select:focus {
+  border-color: #0d6efd;
+  box-shadow: 0 0 0 0.15rem rgba(13, 110, 253, 0.25);
+}
+
+/* input-group text */
+.input-group-text {
+  background-color: #f1f3f5;
+  border-radius: 8px 0 0 8px;
+  font-weight: 500;
+}
+
+/* labels */
+.form-label {
+  font-weight: 500;
+  margin-bottom: 6px;
+}
+
+/* validation messages */
+.invalid-feedback {
+  font-size: 0.85rem;
+}
+
+/* submit button */
+button.btn-primary {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-top: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+/* button hover */
+button.btn-primary:hover {
+  background-color: #084cdf;
+  transform: translateY(-2px);
+}
+
+/* navbar slight shadow */
+.navbar {
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}

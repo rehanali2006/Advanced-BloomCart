@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= flower.name %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="/show.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #ffb6c1;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/home" style="color:black; font-weight:600;">🌸 FlowerShop</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" style="color:black" href="/home">Home</a>
+        <a class="nav-link" style="color:black" href="/home/newListing">New Listing</a>
+      </div>
+      <div class="navbar-nav align-items-center">
+        <a class="nav-link position-relative me-2" style="color:black" href="/cart">
+          🛒 Cart
+          <% if(cartCount > 0) { %>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              <%= cartCount %>
+            </span>
+          <% } %>
+        </a>
+        <% if(!currUser) { %>
+          <a class="nav-link" style="color:black" href="/login">Login</a>
+          <a class="nav-link" style="color:black" href="/signup">Signup</a>
+        <% } else { %>
+          <span class="nav-link" style="color:black; font-weight:500;">Welcome, <%= currUser.username %></span>
+          <a class="nav-link" style="color:black" href="/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<%if(success && success.length){%>
+  <div class="alert alert-success alert-dismissible fade show" role="alert">
+    <h3><%=success%></h3>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<%}%>
+<%if(error && error.length){%>
+  <div class="alert alert-danger alert-dismissible fade show" role="alert">
+    <h3><%=error%></h3>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+<%}%>
+
+<div class="container py-5">
+  <div class="card shadow flower-card">
+    <img src="<%= flower.image.url %>" class="card-img-top flower-img" alt="flower-image">
+    <div class="card-body text-center">
+      <h3 class="card-title mb-2"><%= flower.name %></h3>
+      <i>Bouquet by <%= flower.owner.username %></i><br>
+      <span class="badge bg-secondary type-badge mb-3"><%= flower.type %></span>
+      <p class="price mt-3">₹ <%= flower.price %></p>
+
+      <div class="d-flex justify-content-center gap-2 mt-3 mb-2">
+        <form action="/cart/add/<%= flower._id %>" method="POST">
+          <button type="submit" class="btn fw-bold px-4" style="background-color:#ffb6c1; border:none;">
+            🛒 Add to Cart
+          </button>
+        </form>
+      </div>
+
+      <div class="d-flex justify-content-center gap-2 mt-2">
+        <form action="/home/edit/<%= flower._id %>" method="get">
+          <button class="btn btn-outline-primary">Edit</button>
+        </form>
+        <form action="/home/<%= flower._id %>?_method=DELETE" method="post">
+          <button class="btn btn-outline-danger">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr>
+
+<div style="margin-top:-3rem" class="container min-vh-50 d-flex justify-content-center align-items-center mb-5">
+  <div class="card shadow-lg p-4" style="max-width: 500px; width: 100%;">
+    <h4 class="text-center mb-4">Add Review</h4>
+    <form action="/home/<%= flower._id %>/show/review" method="post" novalidate class="needs-validation">
+      <div class="mb-3">
+        <label class="form-label">Rating</label>
+        <input required name="reviews[star]" type="range" class="form-range" min="1" max="5">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Comment</label>
+        <textarea required class="form-control" name="reviews[comment]" rows="3" placeholder="Enter comment"></textarea>
+        <div class="invalid-feedback">Please enter comment</div>
+      </div>
+      <button type="submit" class="btn btn-primary w-100" style="background-color:black; opacity:80%;">Submit</button>
+    </form>
+  </div>
+</div>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <h1 class="text-center mb-4">All Reviews</h1>
+  </div>
+  <div class="row justify-content-center">
+    <%if(flower.reviews.length > 0){%>
+      <% for (let review of flower.reviews) { %>
+        <div class="col-md-6 mb-4 d-flex justify-content-center">
+          <div class="card shadow-sm w-75">
+            <div class="card-body text-center">
+              <div class="mb-2 text-warning">
+                <% for (let i = 1; i <= 5; i++) { %>
+                  <% if (i <= review.star) { %><i class="bi bi-star-fill"></i>
+                  <% } else { %><i class="bi bi-star"></i><% } %>
+                <% } %>
+              </div>
+              <h6 class="card-subtitle mb-2 text-muted">— <%= review.owner.username %></h6>
+              <p class="card-text fst-italic mt-2">"<%= review.comment %>"</p>
+              <form action="/home/<%=flower._id%>/<%=review._id%>?_method=DELETE" method="post">
+                <button type="submit" class="btn btn-primary" style="background-color:black;">Delete</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% } %>
+    <%}else{%>
+      <p class="text-center text-muted">No reviews yet</p>
+    <%}%>
+  </div>
+</div>
+
+<script src="/js/validation.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

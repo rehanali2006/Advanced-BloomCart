@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Flower</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #ffb6c1;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/home" style="color:black; font-weight:600;">🌸 FlowerShop</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" style="color:black" href="/home">Home</a>
+        <a class="nav-link" style="color:black" href="/home/newListing">New Listing</a>
+      </div>
+      <div class="navbar-nav align-items-center">
+        <a class="nav-link position-relative me-2" style="color:black" href="/cart">
+          🛒 Cart
+          <% if(cartCount > 0) { %>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"><%= cartCount %></span>
+          <% } %>
+        </a>
+        <% if(!currUser) { %>
+          <a class="nav-link" style="color:black" href="/login">Login</a>
+          <a class="nav-link" style="color:black" href="/signup">Signup</a>
+        <% } else { %>
+          <span class="nav-link" style="color:black; font-weight:500;">Welcome, <%= currUser.username %></span>
+          <a class="nav-link" style="color:black" href="/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <h4 class="mb-4 text-center">Edit Flower</h4>
+      <form action="/home/edit/<%= currflower._id%>" method="POST" class="border rounded p-4 shadow-sm needs-validation" enctype="multipart/form-data" novalidate>
+        <div class="mb-3">
+          <label class="form-label">Flower Name</label>
+          <input type="text" name="name" class="form-control" value="<%= currflower.name %>" required>
+          <div class="invalid-feedback">Flower name is required.</div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Price</label>
+          <div class="input-group has-validation">
+            <span class="input-group-text">₹</span>
+            <input type="number" name="price" class="form-control" value="<%= currflower.price %>" required>
+            <div class="invalid-feedback">Flower price is required.</div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label">Image</label>
+          <input type="file" name="image" class="form-control">
+        </div>
+        <div class="mb-4">
+          <label class="form-label">Type</label>
+          <select class="form-select" name="type" required>
+            <option value="">Select type</option>
+            <option value="Romance" <%= currflower.type === "Romance" ? "selected" : "" %>>Romance</option>
+            <option value="Celebration" <%= currflower.type === "Celebration" ? "selected" : "" %>>Celebration</option>
+            <option value="Gift for close ones" <%= currflower.type === "Gift for close ones" ? "selected" : "" %>>Gift for close ones</option>
+            <option value="Birthday" <%= currflower.type === "Birthday" ? "selected" : "" %>>Birthday</option>
+          </select>
+          <div class="invalid-feedback">Please select a flower type.</div>
+        </div>
+        <div class="d-grid">
+          <button type="submit" class="btn btn-dark">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script src="/js/validation.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

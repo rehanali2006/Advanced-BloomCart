@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowerShop - All Flowers</title>
+    <link rel="stylesheet" href="/home.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #ffb6c1;">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/home" style="color:black; font-weight:600;">🌸 FlowerShop</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav me-auto">
+        <a class="nav-link" style="color:black" href="/home">Home</a>
+        <a class="nav-link" style="color:black" href="/home/newListing">New Listing</a>
+      </div>
+      <div class="navbar-nav align-items-center">
+        <a class="nav-link position-relative me-2" style="color:black" href="/cart">
+          🛒 Cart
+          <% if(cartCount > 0) { %>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+              <%= cartCount %>
+            </span>
+          <% } %>
+        </a>
+        <% if(!currUser) { %>
+          <a class="nav-link" style="color:black" href="/login">Login</a>
+          <a class="nav-link" style="color:black" href="/signup">Signup</a>
+        <% } else { %>
+          <span class="nav-link" style="color:black; font-weight:500;">Welcome, <%= currUser.username %></span>
+          <a class="nav-link" style="color:black" href="/logout">Logout</a>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <h1>All Flowers</h1>
+
+  <%if(success && success.length){%>
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+      <h3><%=success%></h3>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <%}%>
+
+  <%if(error && error.length){%>
+    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+      <h3><%=error%></h3>
+      <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+  <%}%>
+
+  <div class="cards-container">
+    <% for (let flower of allFlowers) { %>
+      <div class="card box Box">
+        <a class="underline" href="/home/<%=flower._id%>/show">
+          <img src="<%= flower.image.url %>" class="card-img-top" alt="<%= flower.name %>">
+          <div class="card-body">
+            <h5 class="card-title"><%= flower.name %></h5>
+            <h6><%= flower.type %></h6>
+            <p>&#x20B9;<%= flower.price %></p>
+          </div>
+        </a>
+        <div class="card-footer">
+          <form action="/cart/add/<%= flower._id %>" method="POST">
+            <button type="submit" class="btn btn-sm w-100" style="background-color:#ffb6c1; border:none; font-weight:600;">
+              🛒 Add to Cart
+            </button>
+          </form>
+        </div>
+      </div>
+    <% } %>
+  </div>
+
+  <!-- Pagination -->
+  <% if(totalPages > 1) { %>
+  <nav class="mt-4 d-flex justify-content-center">
+    <ul class="pagination">
+      <% if(page > 1) { %>
+        <li class="page-item">
+          <a class="page-link" href="/home?page=<%= page - 1 %>">« Prev</a>
+        </li>
+      <% } %>
+
+      <% for(let i = 1; i <= totalPages; i++) { %>
+        <li class="page-item <%= i === page ? 'active' : '' %>">
+          <a class="page-link" href="/home?page=<%= i %>"><%= i %></a>
+        </li>
+      <% } %>
+
+      <% if(page < totalPages) { %>
+        <li class="page-item">
+          <a class="page-link" href="/home?page=<%= page + 1 %>">Next »</a>
+        </li>
+      <% } %>
+    </ul>
+  </nav>
+  <p class="text-center text-muted mb-4">Showing page <%= page %> of <%= totalPages %> (<%= totalFlowers %> flowers total)</p>
+  <% } %>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

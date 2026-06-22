@@ -1,0 +1,89 @@
+body {
+  background-color: #ffe6f2;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.cards-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.card.box {
+  width: 18rem;
+  height: 420px;                
+  display: flex;
+  flex-direction: column;
+}
+
+.underline {
+  text-decoration: none;
+  color: inherit;
+}
+
+.Box {
+  border: 4px solid black;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+  border-radius: 12px;
+  overflow: hidden;           
+}
+
+.Box:hover {
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.4);
+  transform: translateY(-6px);
+  cursor: pointer;
+}
+
+.card-img-top {
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  flex: 1;                     
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 12px;
+}
+
+.card-title {
+  font-weight: bold;
+  font-size: 16px;
+  height: 40px;               
+  overflow: hidden;
+}
+
+.card-body h6 {
+  font-size: 14px;
+  color: #555;
+  height: 20px;
+  overflow: hidden;
+}
+
+.card-body p {
+  font-weight: bold;
+  font-size: 18px;
+  color: #d63384;
+}
+
+h1 {
+  text-align: center;
+  margin: 30px 0;
+}
+
+@media (max-width: 768px) {
+  .card.box {
+    width: 90%;
+  }
+}
+
+
+.card.box .card-footer {
+  background: transparent;
+  border-top: 1px solid rgba(0,0,0,0.08);
+  padding: 0.5rem;
+}
